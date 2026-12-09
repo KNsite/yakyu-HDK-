@@ -376,7 +376,130 @@
         .flow-cooldown { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
 
         /* =========================================================
-           2. 週間メニュー＆曜日タブ・検索フィルター
+           2. 読み物（ビービーワン！通信）セクション
+        ========================================================= */
+        .news-card {
+            border: 2px solid var(--news-purple-border);
+            background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+        }
+
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .news-item {
+            background: #ffffff;
+            border: 1px solid var(--news-purple-border);
+            border-left: 4px solid var(--news-purple);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .news-item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .news-date-pill {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--news-purple);
+            color: #ffffff;
+        }
+
+        .news-theme-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--news-purple-light);
+            color: var(--news-purple);
+            border: 1px solid var(--news-purple-border);
+        }
+
+        .news-item-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            line-height: 1.45;
+        }
+
+        .news-item-body {
+            font-size: 13.5px;
+            color: var(--text-sub);
+            line-height: 1.75;
+        }
+
+        /* =========================================================
+           3. 共通ルール＆痛み注意ボックス
+        ========================================================= */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .rule-card {
+            background: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+
+        .rule-card h4 {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .rule-card p, .rule-card ul {
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        .rule-card ul {
+            padding-left: 18px;
+            margin-top: 4px;
+        }
+
+        .pain-card {
+            background: var(--danger-light);
+            border: 2px solid var(--danger-border);
+        }
+
+        .pain-card .section-title {
+            color: #991b1b;
+        }
+
+        .pain-alert-body {
+            background: #ffffff;
+            border: 1px solid var(--danger-border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #991b1b;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           4. 週間メニュー＆曜日タブ・検索フィルター（最下部配置）
         ========================================================= */
         .day-tabs {
             display: grid;
@@ -497,7 +620,7 @@
         }
 
         /* =========================================================
-           3. ドリルカード一覧（アップ／メイン順不同／ダウン区分表示）
+           ドリルカード一覧（アップ／メイン順不同／ダウン区分表示）
         ========================================================= */
         .drill-group {
             margin-bottom: 24px;
@@ -761,129 +884,6 @@
         }
 
         /* =========================================================
-           4. 読み物（ビービーワン！通信）セクション
-        ========================================================= */
-        .news-card {
-            border: 2px solid var(--news-purple-border);
-            background: linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
-        }
-
-        .news-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .news-item {
-            background: #ffffff;
-            border: 1px solid var(--news-purple-border);
-            border-left: 4px solid var(--news-purple);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .news-item-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 6px;
-        }
-
-        .news-date-pill {
-            font-size: 11px;
-            font-weight: 800;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: var(--news-purple);
-            color: #ffffff;
-        }
-
-        .news-theme-pill {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: var(--news-purple-light);
-            color: var(--news-purple);
-            border: 1px solid var(--news-purple-border);
-        }
-
-        .news-item-title {
-            font-size: 15.5px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 8px;
-            line-height: 1.45;
-        }
-
-        .news-item-body {
-            font-size: 13.5px;
-            color: var(--text-sub);
-            line-height: 1.75;
-        }
-
-        /* =========================================================
-           5. 共通ルール＆痛み注意ボックス
-        ========================================================= */
-        .rules-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-
-        @media (min-width: 640px) {
-            .rules-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .rule-card {
-            background: var(--bg-sub);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-        }
-
-        .rule-card h4 {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: var(--primary-dark);
-            margin-bottom: 4px;
-        }
-
-        .rule-card p, .rule-card ul {
-            font-size: 13px;
-            color: var(--text-sub);
-        }
-
-        .rule-card ul {
-            padding-left: 18px;
-            margin-top: 4px;
-        }
-
-        .pain-card {
-            background: var(--danger-light);
-            border: 2px solid var(--danger-border);
-        }
-
-        .pain-card .section-title {
-            color: #991b1b;
-        }
-
-        .pain-alert-body {
-            background: #ffffff;
-            border: 1px solid var(--danger-border);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            font-size: 14px;
-            font-weight: 700;
-            color: #991b1b;
-            line-height: 1.6;
-        }
-
-        /* =========================================================
            トースト通知＆フッター
         ========================================================= */
         .toast {
@@ -944,10 +944,10 @@
     <nav class="sticky-nav" aria-label="ページ内メニュー">
         <div class="nav-inner">
             <a href="#today-section" class="nav-link">今日のメニュー</a>
-            <a href="#weekly-menu" class="nav-link">慣らし週メニュー一覧</a>
             <a href="#bbone-news" class="nav-link nav-news">読み物（ビービーワン！通信）</a>
             <a href="#common-rules" class="nav-link">共通ルール</a>
             <a href="#pain-notice" class="nav-link nav-alert">痛みの注意書き</a>
+            <a href="#weekly-menu" class="nav-link">1週間のメニュー一覧</a>
         </div>
     </nav>
 
@@ -987,33 +987,7 @@
         </section>
 
         <!-- =========================================================
-             2. 慣らし週（2026年12月10日〜13日）週間メニュー一覧＆検索
-        ========================================================= -->
-        <section id="weekly-menu" class="section-card">
-            <div class="section-header">
-                <h2 class="section-title">慣らし週（2026年12月10日〜13日）メニュー</h2>
-                <span class="section-tag">通常の6〜7割・形を優先</span>
-            </div>
-
-            <div class="day-tabs" id="day-tabs-container" role="tablist" aria-label="曜日別メニュー切替"></div>
-
-            <div class="filter-panel">
-                <div class="search-row">
-                    <input type="text" id="keyword-input" class="search-input" placeholder="ドリル名・投稿者（@アカウント名）・テーマ・アップ／ダウンで検索">
-                    <button type="button" id="clear-keyword-btn" class="search-clear-btn" aria-label="検索をクリア">×</button>
-                </div>
-            </div>
-
-            <div class="result-bar">
-                <span id="filter-status-text">表示中：0件</span>
-                <button type="button" id="reset-filter-btn" style="font-size:12px; font-weight:700; color:var(--primary); text-decoration:underline;">すべて表示に戻す</button>
-            </div>
-
-            <div id="explorer-drills-container"></div>
-        </section>
-
-        <!-- =========================================================
-             3. 読み物（ビービーワン！通信）
+             2. 読み物（ビービーワン！通信）
         ========================================================= -->
         <section id="bbone-news" class="section-card news-card">
             <div class="section-header" style="border-bottom-color: var(--news-purple-border);">
@@ -1025,7 +999,7 @@
         </section>
 
         <!-- =========================================================
-             4. 共通ルール
+             3. 共通ルール
         ========================================================= -->
         <section id="common-rules" class="section-card">
             <div class="section-header">
@@ -1064,7 +1038,7 @@
         </section>
 
         <!-- =========================================================
-             5. 肩や肘の痛みに関する注意書き
+             4. 肩や肘の痛みに関する注意書き
         ========================================================= -->
         <section id="pain-notice" class="section-card pain-card">
             <div class="section-header" style="border-bottom-color: var(--danger-border);">
@@ -1074,6 +1048,32 @@
             <div class="pain-alert-body">
                 肩や肘に痛みがある場合は、投げる系と肩に負荷のかかる種目を中止し、モビリティとケアに切り替えてください。
             </div>
+        </section>
+
+        <!-- =========================================================
+             5. 1週間のメニュー一覧＆検索（最下部配置）
+        ========================================================= -->
+        <section id="weekly-menu" class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">慣らし週（2026年12月10日〜13日）1週間のメニュー一覧</h2>
+                <span class="section-tag">通常の6〜7割・形を優先</span>
+            </div>
+
+            <div class="day-tabs" id="day-tabs-container" role="tablist" aria-label="曜日別メニュー切替"></div>
+
+            <div class="filter-panel">
+                <div class="search-row">
+                    <input type="text" id="keyword-input" class="search-input" placeholder="ドリル名・投稿者（@アカウント名）・テーマ・アップ／ダウンで検索">
+                    <button type="button" id="clear-keyword-btn" class="search-clear-btn" aria-label="検索をクリア">×</button>
+                </div>
+            </div>
+
+            <div class="result-bar">
+                <span id="filter-status-text">表示中：0件</span>
+                <button type="button" id="reset-filter-btn" style="font-size:12px; font-weight:700; color:var(--primary); text-decoration:underline;">すべて表示に戻す</button>
+            </div>
+
+            <div id="explorer-drills-container"></div>
         </section>
 
     </main>
