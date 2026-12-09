@@ -350,6 +350,32 @@
             font-weight: 600;
         }
 
+        .flow-guide-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .flow-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .flow-warmup { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+        .flow-main { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .flow-cooldown { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
         .today-eval-cta {
             margin-top: 16px;
             padding-top: 14px;
@@ -483,10 +509,10 @@
         }
 
         /* =========================================================
-           3. ドリルカード一覧
+           3. ドリルカード一覧（アップ／メイン順不同／ダウン区分表示）
         ========================================================= */
         .drill-group {
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .drill-group:last-child {
@@ -503,7 +529,7 @@
             padding: 10px 13px;
             border-radius: var(--radius-sm);
             border-left: 4px solid var(--primary);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-size: 14px;
             font-weight: 800;
             color: var(--text-main);
@@ -517,7 +543,44 @@
             border: 1px solid var(--primary-border);
             padding: 6px 10px;
             border-radius: var(--radius-sm);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .phase-block {
+            margin-bottom: 14px;
+        }
+
+        .phase-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .phase-header.is-warmup {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+        }
+
+        .phase-header.is-main {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .phase-header.is-cooldown {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
         }
 
         .drill-grid {
@@ -545,6 +608,14 @@
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
+        .drill-card.card-warmup {
+            border-left: 4px solid #ea580c;
+        }
+
+        .drill-card.card-cooldown {
+            border-left: 4px solid #059669;
+        }
+
         .drill-card:hover {
             border-color: var(--primary-border);
             box-shadow: var(--shadow-md);
@@ -559,6 +630,13 @@
             margin-bottom: 6px;
         }
 
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
         .badge-day {
             font-size: 11px;
             font-weight: 800;
@@ -566,6 +644,28 @@
             border-radius: 5px;
             background: #e2e8f0;
             color: #1e293b;
+        }
+
+        .badge-order {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+
+        .badge-order.warmup {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .badge-order.main {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .badge-order.cooldown {
+            background: #d1fae5;
+            color: #065f46;
         }
 
         .creator-link {
@@ -766,7 +866,7 @@
         }
 
         /* =========================================================
-           5. テーブル共通スタイル（自己評価項目・共通ルール）
+           5. テーブル共通スタイル
         ========================================================= */
         .table-wrap {
             overflow-x: auto;
@@ -951,6 +1051,17 @@
             </div>
 
             <div id="today-status-container"></div>
+
+            <!-- 進行順序ガイド -->
+            <div class="flow-guide-bar" id="flow-guide-bar">
+                <span>進め方の順番：</span>
+                <span class="flow-step flow-warmup">① アップ（最初）</span>
+                <span>→</span>
+                <span class="flow-step flow-main">② メイン（順不同）</span>
+                <span>→</span>
+                <span class="flow-step flow-cooldown">③ ダウン・ケア（最後）</span>
+            </div>
+
             <div id="today-drills-container"></div>
 
             <div class="today-eval-cta">
@@ -1025,7 +1136,7 @@
 
             <div class="filter-panel">
                 <div class="search-row">
-                    <input type="text" id="keyword-input" class="search-input" placeholder="ドリル名・投稿者（@アカウント名）・テーマで検索">
+                    <input type="text" id="keyword-input" class="search-input" placeholder="ドリル名・投稿者（@アカウント名）・テーマ・アップ／ダウンで検索">
                     <button type="button" id="clear-keyword-btn" class="search-clear-btn" aria-label="検索をクリア">×</button>
                 </div>
             </div>
@@ -1099,7 +1210,8 @@
 
     <script>
         /* =========================================================
-           1. マスターデータ定義（元資料に厳密準拠・勝手な追加なし）
+           1. マスターデータ定義
+           phase: "warmup"（アップ・最初） / "main"（メイン・順不同） / "cooldown"（ダウン・最後）
         ========================================================= */
         const SCHEDULE_DAYS = {
             "2026-12-10": {
@@ -1147,6 +1259,8 @@
                 dateLabel: "12月10日（木）",
                 theme: "下半身・片脚支持",
                 checkpoint: "軸足のヒップヒンジ",
+                phase: "warmup",
+                orderBadge: "アップ①（最初）",
                 name: "ダイナミックストレッチ",
                 account: "@ishizaka_yutaro",
                 url: "https://www.instagram.com/reel/DfWdoSITfgE/",
@@ -1158,6 +1272,8 @@
                 dateLabel: "12月10日（木）",
                 theme: "下半身・片脚支持",
                 checkpoint: "軸足のヒップヒンジ",
+                phase: "warmup",
+                orderBadge: "アップ②",
                 name: "股関節が「ハマる」感覚のドリル",
                 account: "@moto.yakyu",
                 url: "https://www.instagram.com/reel/DfOJaz0Tq3u/",
@@ -1169,6 +1285,8 @@
                 dateLabel: "12月10日（木）",
                 theme: "下半身・片脚支持",
                 checkpoint: "軸足のヒップヒンジ",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "オフシーズン序盤の下半身6種目",
                 account: "@tai884",
                 url: "https://www.instagram.com/reel/DeT4G_6BhiO/",
@@ -1180,6 +1298,8 @@
                 dateLabel: "12月10日（木）",
                 theme: "下半身・片脚支持",
                 checkpoint: "軸足のヒップヒンジ",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "ブルガリアンスクワット",
                 account: "@kangdongho___",
                 url: "https://www.instagram.com/reel/DfZiNbkzP7w/",
@@ -1191,6 +1311,8 @@
                 dateLabel: "12月10日（木）",
                 theme: "下半身・片脚支持",
                 checkpoint: "軸足のヒップヒンジ",
+                phase: "cooldown",
+                orderBadge: "ダウン・ケア（最後）",
                 name: "開脚スティック体幹回旋",
                 account: "@baseball_hachinosuke888",
                 url: "https://www.instagram.com/reel/Df_c2pFxzQz/",
@@ -1204,6 +1326,8 @@
                 dateLabel: "12月11日（金）",
                 theme: "肩甲骨・胸椎モビリティ",
                 checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                phase: "warmup",
+                orderBadge: "アップ（最初）",
                 name: "スティック肩モビリティ",
                 account: "@baseball_hachinosuke888",
                 url: "https://www.instagram.com/reel/DgOark5Pkyp/",
@@ -1215,6 +1339,8 @@
                 dateLabel: "12月11日（金）",
                 theme: "肩甲骨・胸椎モビリティ",
                 checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "肩甲骨トレーニング4選",
                 account: "@k.yoshinaga89",
                 url: "https://www.instagram.com/reel/DfUCOgfOJfK/",
@@ -1226,6 +1352,8 @@
                 dateLabel: "12月11日（金）",
                 theme: "肩甲骨・胸椎モビリティ",
                 checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "胸椎回旋エクササイズ2種",
                 account: "@kentatraining",
                 url: "https://www.instagram.com/reel/DgFVpaxqnqF/",
@@ -1237,6 +1365,8 @@
                 dateLabel: "12月11日（金）",
                 theme: "肩甲骨・胸椎モビリティ",
                 checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "スティックストレッチ",
                 account: "@moto.yakyu",
                 url: "https://www.instagram.com/reel/DewRx-AMvTT/",
@@ -1248,6 +1378,8 @@
                 dateLabel: "12月11日（金）",
                 theme: "肩甲骨・胸椎モビリティ",
                 checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                phase: "cooldown",
+                orderBadge: "ダウン・ケア①",
                 name: "ストレッチポール3種",
                 account: "@sapporo_bhi",
                 url: "https://www.instagram.com/reel/DfWnZBvNr5g/",
@@ -1259,6 +1391,8 @@
                 dateLabel: "12月11日（金）",
                 theme: "肩甲骨・胸椎モビリティ",
                 checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                phase: "cooldown",
+                orderBadge: "ダウン・ケア②（最後）",
                 name: "肩のゼロポジション＋肘を絞る動き",
                 account: "@shinkajuku",
                 url: "https://www.instagram.com/reel/DfEZsxOi1ps/",
@@ -1272,6 +1406,8 @@
                 dateLabel: "12月12日（土）",
                 theme: "ピッチング動作ドリル",
                 checkpoint: "着地で受け止めて回転につなげる",
+                phase: "warmup",
+                orderBadge: "アップ（最初）",
                 name: "スティックストレッチ",
                 account: "@moto.yakyu",
                 url: "https://www.instagram.com/reel/DewRx-AMvTT/",
@@ -1283,6 +1419,8 @@
                 dateLabel: "12月12日（土）",
                 theme: "ピッチング動作ドリル",
                 checkpoint: "着地で受け止めて回転につなげる",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "体幹と脚のドリル",
                 account: "@takeshitakegawa",
                 url: "https://www.instagram.com/reel/Df9anfyPvhP/",
@@ -1294,6 +1432,8 @@
                 dateLabel: "12月12日（土）",
                 theme: "ピッチング動作ドリル",
                 checkpoint: "着地で受け止めて回転につなげる",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "軸足は「蹴る」のではなく「回す」ドリル",
                 account: "@ppa_kazu",
                 url: "https://www.instagram.com/reel/DfMoQDRBmJz/",
@@ -1305,6 +1445,8 @@
                 dateLabel: "12月12日（土）",
                 theme: "ピッチング動作ドリル",
                 checkpoint: "着地で受け止めて回転につなげる",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "股関節のハマりと捻転差を作るメディシンボールドリル",
                 account: "@pitching_akira",
                 url: "https://www.instagram.com/reel/DeY1PJvzCQy/",
@@ -1316,6 +1458,8 @@
                 dateLabel: "12月12日（土）",
                 theme: "ピッチング動作ドリル",
                 checkpoint: "着地で受け止めて回転につなげる",
+                phase: "cooldown",
+                orderBadge: "ダウン・締め（最後）",
                 name: "ブロッキングドリル4選",
                 account: "@a.k.a_gami__",
                 url: "https://www.instagram.com/reel/DewWms8TdXJ/",
@@ -1329,6 +1473,8 @@
                 dateLabel: "12月13日（日）",
                 theme: "体幹・回旋",
                 checkpoint: "骨盤を固定して上半身を回す",
+                phase: "warmup",
+                orderBadge: "アップ（最初）",
                 name: "四つ這いモビリティ",
                 account: "@sakurai_base99",
                 url: "https://www.instagram.com/reel/De2_V2Qh6bw/",
@@ -1340,6 +1486,8 @@
                 dateLabel: "12月13日（日）",
                 theme: "体幹・回旋",
                 checkpoint: "骨盤を固定して上半身を回す",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "体幹トレーニング5種目",
                 account: "@takeshitakegawa",
                 url: "https://www.instagram.com/reel/DfMgLUePkxk/",
@@ -1351,6 +1499,8 @@
                 dateLabel: "12月13日（日）",
                 theme: "体幹・回旋",
                 checkpoint: "骨盤を固定して上半身を回す",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "ハーフニーリング回旋",
                 account: "@coriri_base",
                 url: "https://www.instagram.com/reel/DfZhIsBslbI/",
@@ -1362,6 +1512,8 @@
                 dateLabel: "12月13日（日）",
                 theme: "体幹・回旋",
                 checkpoint: "骨盤を固定して上半身を回す",
+                phase: "main",
+                orderBadge: "メイン（順不同）",
                 name: "メディシンボール回旋エクササイズ",
                 account: "@kaneto_norihito",
                 url: "https://www.instagram.com/reel/DfSA13zS8k8/",
@@ -1373,12 +1525,29 @@
                 dateLabel: "12月13日（日）",
                 theme: "体幹・回旋",
                 checkpoint: "骨盤を固定して上半身を回す",
+                phase: "cooldown",
+                orderBadge: "ダウン・ケア（最後）",
                 name: "呼吸と肋骨・背骨の連動",
                 account: "@tomoyo_sennin",
                 url: "https://www.instagram.com/reel/DfHbXlGBJf7/",
                 reps: "動画の指示に合わせて"
             }
         ];
+
+        const PHASE_META = {
+            warmup: {
+                title: "① ウォームアップ（最初に行う）",
+                headerClass: "is-warmup"
+            },
+            main: {
+                title: "② メイン種目（順番は自由）",
+                headerClass: "is-main"
+            },
+            cooldown: {
+                title: "③ ダウン・ケア（最後に行う）",
+                headerClass: "is-cooldown"
+            }
+        };
 
         /* =========================================================
            2. 状態管理変数
@@ -1422,15 +1591,22 @@
         }
 
         /* =========================================================
-           4. ドリルカード生成
+           4. ドリルカード生成（アップ／メイン順不同／ダウン別表示）
         ========================================================= */
         function renderDrillCardHTML(drill) {
             const profileUrl = buildProfileUrl(drill.account);
+            const cardAccentClass = drill.phase === "warmup"
+                ? "card-warmup"
+                : (drill.phase === "cooldown" ? "card-cooldown" : "");
+
             return `
-                <article class="drill-card">
+                <article class="drill-card ${cardAccentClass}">
                     <div>
                         <div class="drill-meta-top">
-                            <span class="badge-day">${escapeHtml(drill.dateLabel)}</span>
+                            <div class="badge-group">
+                                <span class="badge-day">${escapeHtml(drill.dateLabel)}</span>
+                                <span class="badge-order ${escapeHtml(drill.phase)}">${escapeHtml(drill.orderBadge)}</span>
+                            </div>
                             <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="creator-link" title="${escapeHtml(drill.account)}のプロフィールを開く">
                                 <span>${escapeHtml(drill.account)}</span>
                                 <span aria-hidden="true">↗</span>
@@ -1481,20 +1657,38 @@
                 map.get(d.dateKey).items.push(d);
             });
 
-            return groups.map(g => `
-                <div class="drill-group">
-                    <div class="group-heading">
-                        <span>${escapeHtml(g.dateLabel)} ／ ${escapeHtml(g.theme)}</span>
-                        <span style="font-size:12px; color:var(--text-sub);">${g.items.length}種目</span>
+            return groups.map(g => {
+                const phaseOrder = ["warmup", "main", "cooldown"];
+                const phasesHTML = phaseOrder.map(pKey => {
+                    const phaseItems = g.items.filter(item => item.phase === pKey);
+                    if (!phaseItems.length) return "";
+                    const meta = PHASE_META[pKey];
+                    return `
+                        <div class="phase-block">
+                            <div class="phase-header ${meta.headerClass}">
+                                <span>${escapeHtml(meta.title)}</span>
+                                <span style="margin-left:auto; font-size:11.5px; opacity:0.85;">${phaseItems.length}種目</span>
+                            </div>
+                            <div class="drill-grid">
+                                ${phaseItems.map(renderDrillCardHTML).join("")}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="drill-group">
+                        <div class="group-heading">
+                            <span>${escapeHtml(g.dateLabel)} ／ ${escapeHtml(g.theme)}</span>
+                            <span style="font-size:12px; color:var(--text-sub);">計${g.items.length}種目</span>
+                        </div>
+                        <div class="group-checkpoint">
+                            今日の確認ポイント：${escapeHtml(g.checkpoint)}
+                        </div>
+                        ${phasesHTML}
                     </div>
-                    <div class="group-checkpoint">
-                        今日の確認ポイント：${escapeHtml(g.checkpoint)}
-                    </div>
-                    <div class="drill-grid">
-                        ${g.items.map(renderDrillCardHTML).join("")}
-                    </div>
-                </div>
-            `).join("");
+                `;
+            }).join("");
         }
 
         /* =========================================================
@@ -1504,12 +1698,14 @@
             const dateLabelEl = document.getElementById("today-date-label");
             const statusContainer = document.getElementById("today-status-container");
             const drillsContainer = document.getElementById("today-drills-container");
+            const flowBar = document.getElementById("flow-guide-bar");
 
             const ymd = formatYMD(selectedDateObj);
             const dow = selectedDateObj.getDay();
             dateLabelEl.textContent = `表示基準日：${formatJPDate(selectedDateObj)}`;
 
             if (dow === 2) {
+                flowBar.style.display = "none";
                 statusContainer.innerHTML = `
                     <div class="today-status-box status-rest">
                         <div class="week-pill-row">
@@ -1526,6 +1722,7 @@
             }
 
             if (SCHEDULE_DAYS[ymd] && !SCHEDULE_DAYS[ymd].isOff) {
+                flowBar.style.display = "flex";
                 const dayInfo = SCHEDULE_DAYS[ymd];
                 const dayDrills = DRILLS.filter(d => d.dateKey === ymd);
                 statusContainer.innerHTML = `
@@ -1547,6 +1744,7 @@
 
             const isAfterDec13 = selectedDateObj > parseLocalDate("2026-12-13") && selectedDateObj <= parseLocalDate("2027-02-11");
             if (isAfterDec13) {
+                flowBar.style.display = "none";
                 const isSun = dow === 0;
                 const isSat = dow === 6;
                 let weekendHint = "";
@@ -1568,6 +1766,7 @@
                 return;
             }
 
+            flowBar.style.display = "flex";
             const d10 = SCHEDULE_DAYS["2026-12-10"];
             const d10Drills = DRILLS.filter(d => d.dateKey === "2026-12-10");
             statusContainer.innerHTML = `
@@ -1638,7 +1837,8 @@
                     d.account.toLowerCase().includes(kw) ||
                     d.theme.toLowerCase().includes(kw) ||
                     d.checkpoint.toLowerCase().includes(kw) ||
-                    d.dateLabel.toLowerCase().includes(kw);
+                    d.dateLabel.toLowerCase().includes(kw) ||
+                    d.orderBadge.toLowerCase().includes(kw);
                 return matchDay && matchKw;
             });
 
@@ -1705,7 +1905,6 @@
             renderDayTabs();
             renderExplorerDrills();
 
-            // 日付シミュレーター変更
             document.getElementById("sim-date-input").addEventListener("change", (e) => {
                 if (!e.target.value) return;
                 selectedDateObj = parseLocalDate(e.target.value);
@@ -1720,7 +1919,6 @@
                 showToast("基準日をリセットしました");
             });
 
-            // 曜日タブ切替
             document.getElementById("day-tabs-container").addEventListener("click", (e) => {
                 const btn = e.target.closest("[data-day-tab]");
                 if (!btn) return;
@@ -1729,7 +1927,6 @@
                 renderExplorerDrills();
             });
 
-            // キーワード検索
             const kwInput = document.getElementById("keyword-input");
             const clearBtn = document.getElementById("clear-keyword-btn");
 
@@ -1759,7 +1956,6 @@
                 renderExplorerDrills();
             });
 
-            // リンクコピーボタン
             document.body.addEventListener("click", (e) => {
                 const copyBtn = e.target.closest("[data-copy-url]");
                 if (!copyBtn) return;
