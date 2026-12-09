@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投手練習メニュー＆毎日の自己評価</title>
+    <style>
+        /* =========================================================
+           基本デザインシステム・変数定義
+        ========================================================= */
+        :root {
+            --bg-page: #f3f5f8;
+            --bg-card: #ffffff;
+            --bg-sub: #f8fafc;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --primary: #1d4ed8;
+            --primary-dark: #1e3a8a;
+            --primary-light: #eff6ff;
+            --primary-border: #bfdbfe;
+            --accent: #ea580c;
+            --accent-light: #fff7ed;
+            --accent-border: #fed7aa;
+            --success: #059669;
+            --success-light: #ecfdf5;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --danger-border: #fecaca;
+            --forms-teal: #03787c;
+            --forms-teal-dark: #025c5f;
+            --forms-teal-light: #f0fdfa;
+            --forms-teal-border: #99f6e4;
+            --ig-gradient: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 15px;
+            padding-bottom: 64px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* =========================================================
+           ヘッダー＆スティッキーナビゲーション
+        ========================================================= */
+        .site-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 20px 16px 18px;
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            color: #e0f2fe;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+            letter-spacing: 0.03em;
+        }
+
+        .site-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+
+        .site-subtitle {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 8px 12px;
+            gap: 6px;
+        }
+
+        .nav-inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-link {
+            flex-shrink: 0;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-sub);
+            background: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            transition: all 0.15s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary-border);
+        }
+
+        .nav-link.nav-forms {
+            color: var(--forms-teal-dark);
+            background: var(--forms-teal-light);
+            border-color: var(--forms-teal-border);
+        }
+
+        .nav-link.nav-alert {
+            color: var(--danger);
+            background: var(--danger-light);
+            border-color: var(--danger-border);
+        }
+
+        /* =========================================================
+           メインコンテナ＆共通セクション構造
+        ========================================================= */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 18px 16px;
+        }
+
+        @media (min-width: 640px) {
+            .section-card {
+                padding: 24px;
+            }
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--bg-sub);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* =========================================================
+           1. 今日のメニューセクション
+        ========================================================= */
+        .today-hero {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid var(--primary-border);
+        }
+
+        .date-control-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-sub);
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .current-date-display {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .date-sim-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .date-sim-label {
+            font-size: 12px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .date-input {
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        .btn-reset-today {
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .today-status-box {
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .status-active {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+        }
+
+        .status-rest {
+            background: var(--success-light);
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-pre-post {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+        }
+
+        .week-pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .pill-blue { background: var(--primary); color: #fff; }
+        .pill-indigo { background: #e0e7ff; color: #3730a3; }
+        .pill-orange { background: var(--accent); color: #fff; }
+        .pill-green { background: var(--success); color: #fff; }
+
+        .today-day-heading {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .focus-item {
+            background: #ffffff;
+            border: 1px solid var(--primary-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            margin-top: 8px;
+        }
+
+        .focus-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .focus-body {
+            font-size: 13px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .today-eval-cta {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--primary-border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* =========================================================
+           2. 週間メニュー＆曜日タブ・検索フィルター
+        ========================================================= */
+        .day-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 640px) {
+            .day-tabs {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .day-tab-btn {
+            padding: 10px 6px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-sub);
+            text-align: center;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 58px;
+        }
+
+        .day-tab-btn .tab-dow {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .day-tab-btn .tab-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        .day-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+        }
+
+        .day-tab-btn.active .tab-dow,
+        .day-tab-btn.active .tab-name {
+            color: #ffffff;
+        }
+
+        .day-tab-btn.tab-rest {
+            background: #f1f5f9;
+        }
+
+        .day-tab-btn.tab-rest.active {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .filter-panel {
+            background: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+
+        .search-row {
+            position: relative;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: #ffffff;
+            color: var(--text-main);
+        }
+
+        .search-input:focus {
+            outline: 2px solid var(--primary);
+            border-color: transparent;
+        }
+
+        .search-clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+
+        /* =========================================================
+           3. ドリルカード一覧
+        ========================================================= */
+        .drill-group {
+            margin-bottom: 22px;
+        }
+
+        .drill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .group-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 10px 13px;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--primary);
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .group-checkpoint {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+        }
+
+        .drill-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 720px) {
+            .drill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .drill-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .drill-card:hover {
+            border-color: var(--primary-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .drill-meta-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .badge-day {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 5px;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .creator-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #be185d;
+            background: #fdf2f8;
+            border: 1px solid #fbcfe8;
+            padding: 3px 9px;
+            border-radius: 999px;
+            transition: background 0.15s;
+        }
+
+        .creator-link:hover {
+            background: #fce7f3;
+        }
+
+        .drill-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .drill-checkpoint-box {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.5;
+            background: var(--bg-sub);
+            padding: 8px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #f1f5f9;
+        }
+
+        .drill-reps {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .drill-actions {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 8px;
+            padding-top: 4px;
+        }
+
+        .btn-ig {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--ig-gradient);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(225, 48, 108, 0.25);
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        .btn-ig:active {
+            transform: scale(0.98);
+            opacity: 0.92;
+        }
+
+        .btn-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-height: 44px;
+            padding: 10px 10px;
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            font-size: 12.5px;
+            font-weight: 700;
+            transition: all 0.15s;
+        }
+
+        .btn-copy:hover {
+            background: var(--bg-sub);
+        }
+
+        .btn-copy.copied {
+            background: var(--success-light);
+            color: var(--success);
+            border-color: #6ee7b7;
+        }
+
+        /* =========================================================
+           4. Microsoft Forms 自己評価提出セクション
+        ========================================================= */
+        .forms-card {
+            border: 2px solid var(--forms-teal-border);
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+        }
+
+        .forms-hero-box {
+            background: #ffffff;
+            border: 1px solid var(--forms-teal-border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .forms-hero-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--forms-teal-dark);
+            margin-bottom: 6px;
+        }
+
+        .forms-hero-desc {
+            font-size: 13.5px;
+            color: var(--text-sub);
+            margin-bottom: 14px;
+        }
+
+        .forms-btn-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .forms-btn-group {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .btn-forms-open {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            background: var(--forms-teal);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(3, 120, 124, 0.25);
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-forms-open:hover {
+            background: var(--forms-teal-dark);
+        }
+
+        .btn-forms-open:active {
+            transform: scale(0.99);
+        }
+
+        .btn-forms-copy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: #ffffff;
+            color: var(--forms-teal-dark);
+            border: 1px solid var(--forms-teal-border);
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.15s ease;
+        }
+
+        .btn-forms-copy:hover {
+            background: var(--forms-teal-light);
+        }
+
+        .btn-forms-copy.copied {
+            background: var(--success-light);
+            color: var(--success);
+            border-color: #6ee7b7;
+        }
+
+        /* =========================================================
+           5. テーブル共通スタイル（自己評価項目・共通ルール）
+        ========================================================= */
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 560px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--text-main);
+            font-weight: 800;
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+            color: var(--text-sub);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* =========================================================
+           6. 共通ルール＆痛み注意ボックス
+        ========================================================= */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .rule-card {
+            background: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+
+        .rule-card h4 {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .rule-card p, .rule-card ul {
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        .rule-card ul {
+            padding-left: 18px;
+            margin-top: 4px;
+        }
+
+        .pain-card {
+            background: var(--danger-light);
+            border: 2px solid var(--danger-border);
+        }
+
+        .pain-card .section-title {
+            color: #991b1b;
+        }
+
+        .pain-alert-body {
+            background: #ffffff;
+            border: 1px solid var(--danger-border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #991b1b;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           トースト通知＆フッター
+        ========================================================= */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 100;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .site-footer {
+            max-width: 960px;
+            margin: 12px auto 0;
+            padding: 16px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 28px 16px;
+            background: var(--bg-sub);
+            border-radius: var(--radius-md);
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header class="site-header">
+        <div class="header-inner">
+            <span class="header-badge">対象：投手 ／ 1日約1時間 ／ 道具の制限なし ／ 週6日（火曜OFF）</span>
+            <h1 class="site-title">投手練習メニュー＆毎日の自己評価</h1>
+            <p class="site-subtitle">期間：2026年12月10日（木）〜 2027年2月11日（木）／ 慣らし週（12月10日〜13日）</p>
+        </div>
+    </header>
+
+    <!-- スティッキーナビゲーション -->
+    <nav class="sticky-nav" aria-label="ページ内メニュー">
+        <div class="nav-inner">
+            <a href="#today-section" class="nav-link">今日のメニュー</a>
+            <a href="#daily-eval" class="nav-link nav-forms">毎日の自己評価（Forms）</a>
+            <a href="#weekly-menu" class="nav-link">慣らし週メニュー一覧</a>
+            <a href="#common-rules" class="nav-link">共通ルール</a>
+            <a href="#pain-notice" class="nav-link nav-alert">痛みの注意書き</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- =========================================================
+             1. 今日のメニュー（日付・曜日自動判定）
+        ========================================================= -->
+        <section id="today-section" class="section-card today-hero">
+            <div class="section-header">
+                <h2 class="section-title">今日のメニュー</h2>
+                <span class="section-tag">日付・曜日自動判定</span>
+            </div>
+
+            <div class="date-control-bar">
+                <div id="today-date-label" class="current-date-display">読み込み中...</div>
+                <div class="date-sim-box">
+                    <label for="sim-date-input" class="date-sim-label">別の日を確認：</label>
+                    <input type="date" id="sim-date-input" class="date-input">
+                    <button type="button" id="reset-today-btn" class="btn-reset-today">今日に戻す</button>
+                </div>
+            </div>
+
+            <div id="today-status-container"></div>
+            <div id="today-drills-container"></div>
+
+            <div class="today-eval-cta">
+                <span style="font-size:13px; font-weight:700; color:var(--text-sub);">練習が終わったら、各日の終わりに自己評価を入力してください。</span>
+                <a href="#daily-eval" style="padding:8px 14px; border-radius:8px; background:var(--forms-teal); color:#fff; font-size:13px; font-weight:800;">自己評価へ移動 ↓</a>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. 毎日の自己評価（Microsoft Forms 提出）
+        ========================================================= -->
+        <section id="daily-eval" class="section-card forms-card">
+            <div class="section-header" style="border-bottom-color: var(--forms-teal-border);">
+                <h2 class="section-title" style="color:var(--forms-teal-dark);">毎日の自己評価（Microsoft Forms）</h2>
+                <span class="section-tag" style="background:#ccfbf1; color:#0f766e;">個別提出</span>
+            </div>
+
+            <div class="forms-hero-box">
+                <div class="forms-hero-title">練習終了後の自己評価フォーム</div>
+                <p class="forms-hero-desc">
+                    下のボタンからMicrosoft Formsを開いて送信してください（回答は個別提出となり、他の生徒には表示されません）。※火曜日はOFFのため入力不要です。
+                </p>
+
+                <div class="forms-btn-group">
+                    <a href="https://forms.cloud.microsoft/r/ejA7Rif6zf" target="_blank" rel="noopener noreferrer" class="btn-forms-open">
+                        <span>Microsoft Forms を開いて自己評価を入力する</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button type="button" class="btn-forms-copy" data-copy-url="https://forms.cloud.microsoft/r/ejA7Rif6zf">
+                        フォームURLをコピー
+                    </button>
+                </div>
+            </div>
+
+            <h3 style="font-size:14.5px; font-weight:800; margin-bottom:4px; color:var(--text-main);">自己評価の入力項目（毎日・全期間共通）</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>日付</th>
+                            <th>実施</th>
+                            <th>きつさ(1〜5)</th>
+                            <th>肩や肘の痛み</th>
+                            <th>今日の確認ポイント</th>
+                            <th>一言メモ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>（各日）</strong></td>
+                            <td>できた ／ 一部 ／ できなかった</td>
+                            <td>1 〜 5</td>
+                            <td>なし ／ 違和感 ／ 痛み</td>
+                            <td>できた ／ 半分 ／ まだ</td>
+                            <td>自由記入</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. 慣らし週（2026年12月10日〜13日）週間メニュー一覧＆検索
+        ========================================================= -->
+        <section id="weekly-menu" class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">慣らし週（2026年12月10日〜13日）メニュー</h2>
+                <span class="section-tag">通常の6〜7割・形を優先</span>
+            </div>
+
+            <div class="day-tabs" id="day-tabs-container" role="tablist" aria-label="曜日別メニュー切替"></div>
+
+            <div class="filter-panel">
+                <div class="search-row">
+                    <input type="text" id="keyword-input" class="search-input" placeholder="ドリル名・投稿者（@アカウント名）・テーマで検索">
+                    <button type="button" id="clear-keyword-btn" class="search-clear-btn" aria-label="検索をクリア">×</button>
+                </div>
+            </div>
+
+            <div class="result-bar">
+                <span id="filter-status-text">表示中：0件</span>
+                <button type="button" id="reset-filter-btn" style="font-size:12px; font-weight:700; color:var(--primary); text-decoration:underline;">すべて表示に戻す</button>
+            </div>
+
+            <div id="explorer-drills-container"></div>
+        </section>
+
+        <!-- =========================================================
+             4. 共通ルール
+        ========================================================= -->
+        <section id="common-rules" class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">共通ルール（全期間）</h2>
+                <span class="section-tag">2026年12月10日（木）〜 2027年2月11日（木）</span>
+            </div>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <h4>基本条件・OFF日</h4>
+                    <ul>
+                        <li><strong>対象：</strong>投手 ／ 1日約1時間 ／ 道具の制限なし</li>
+                        <li><strong>OFF：</strong>火曜日のみ（週6日実施）</li>
+                        <li><strong>期間：</strong>2026年12月10日（木）〜2027年2月11日（木）</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <h4>週ごとのスケジュール構成</h4>
+                    <ul>
+                        <li><strong>最初の週（12月10日〜13日）：</strong>木曜スタートの慣らし（通常の6〜7割、形を優先）</li>
+                        <li><strong>12月14日以降：</strong>月曜始まり（火曜OFF）。土日は通常量でテーマが週ごとに交互</li>
+                        <li><strong>奇数週：</strong>土＝ピッチング動作 ／ 日＝体幹・回旋＋連動</li>
+                        <li><strong>偶数週：</strong>土＝体幹・回旋＋連動 ／ 日＝ピッチング動作</li>
+                    </ul>
+                </div>
+                <div class="rule-card">
+                    <h4>時期ごとの負荷・量調整</h4>
+                    <p>1月中旬（〜1月17日の週）までは重め。それ以降はシーズンに向けて回数・量を約7割（最終週は約6割）に調整し、スピードと投球連動の質を優先します。</p>
+                </div>
+                <div class="rule-card">
+                    <h4>メニューの更新タイミング</h4>
+                    <p>翌週分のメニューは毎週日曜に更新されます。第1週（12月14日〜20日）以降も、この「共通ルール」と「自己評価」の形式はそのまま使い続けます。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. 肩や肘の痛みに関する注意書き
+        ========================================================= -->
+        <section id="pain-notice" class="section-card pain-card">
+            <div class="section-header" style="border-bottom-color: var(--danger-border);">
+                <h2 class="section-title">肩や肘に「痛み」がある場合の注意</h2>
+                <span class="section-tag" style="background:#fee2e2; color:#991b1b;">重要ルール</span>
+            </div>
+            <div class="pain-alert-body">
+                痛みが「痛み」の場合は、投げる系と肩に負荷のかかる種目を中止し、モビリティとケアに切り替えてください。
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>投手練習メニュー＆毎日の自己評価（期間：2026年12月10日〜2027年2月11日）</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =========================================================
+           1. マスターデータ定義（元資料に厳密準拠・勝手な追加なし）
+        ========================================================= */
+        const SCHEDULE_DAYS = {
+            "2026-12-10": {
+                key: "2026-12-10",
+                dateLabel: "12月10日（木）",
+                theme: "下半身・片脚支持",
+                checkpoint: "軸足のヒップヒンジ",
+                isOff: false
+            },
+            "2026-12-11": {
+                key: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                isOff: false
+            },
+            "2026-12-12": {
+                key: "2026-12-12",
+                dateLabel: "12月12日（土）",
+                theme: "ピッチング動作ドリル",
+                checkpoint: "着地で受け止めて回転につなげる",
+                isOff: false
+            },
+            "2026-12-13": {
+                key: "2026-12-13",
+                dateLabel: "12月13日（日）",
+                theme: "体幹・回旋",
+                checkpoint: "骨盤を固定して上半身を回す",
+                isOff: false
+            },
+            "tuesday-off": {
+                key: "tuesday-off",
+                dateLabel: "火曜日（OFF）",
+                theme: "休み（OFF）",
+                checkpoint: "火曜日はOFF（休み）",
+                isOff: true
+            }
+        };
+
+        const DRILLS = [
+            // 12月10日（木）下半身・片脚支持
+            {
+                id: "1210-1",
+                dateKey: "2026-12-10",
+                dateLabel: "12月10日（木）",
+                theme: "下半身・片脚支持",
+                checkpoint: "軸足のヒップヒンジ",
+                name: "ダイナミックストレッチ",
+                account: "@ishizaka_yutaro",
+                url: "https://www.instagram.com/reel/DfWdoSITfgE/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1210-2",
+                dateKey: "2026-12-10",
+                dateLabel: "12月10日（木）",
+                theme: "下半身・片脚支持",
+                checkpoint: "軸足のヒップヒンジ",
+                name: "股関節が「ハマる」感覚のドリル",
+                account: "@moto.yakyu",
+                url: "https://www.instagram.com/reel/DfOJaz0Tq3u/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1210-3",
+                dateKey: "2026-12-10",
+                dateLabel: "12月10日（木）",
+                theme: "下半身・片脚支持",
+                checkpoint: "軸足のヒップヒンジ",
+                name: "オフシーズン序盤の下半身6種目",
+                account: "@tai884",
+                url: "https://www.instagram.com/reel/DeT4G_6BhiO/",
+                reps: "6種目（動画の指示に合わせて）"
+            },
+            {
+                id: "1210-4",
+                dateKey: "2026-12-10",
+                dateLabel: "12月10日（木）",
+                theme: "下半身・片脚支持",
+                checkpoint: "軸足のヒップヒンジ",
+                name: "ブルガリアンスクワット",
+                account: "@kangdongho___",
+                url: "https://www.instagram.com/reel/DfZiNbkzP7w/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1210-5",
+                dateKey: "2026-12-10",
+                dateLabel: "12月10日（木）",
+                theme: "下半身・片脚支持",
+                checkpoint: "軸足のヒップヒンジ",
+                name: "開脚スティック体幹回旋",
+                account: "@baseball_hachinosuke888",
+                url: "https://www.instagram.com/reel/Df_c2pFxzQz/",
+                reps: "動画の指示に合わせて"
+            },
+
+            // 12月11日（金）肩甲骨・胸椎モビリティ
+            {
+                id: "1211-1",
+                dateKey: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                name: "スティック肩モビリティ",
+                account: "@baseball_hachinosuke888",
+                url: "https://www.instagram.com/reel/DgOark5Pkyp/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1211-2",
+                dateKey: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                name: "肩甲骨トレーニング4選",
+                account: "@k.yoshinaga89",
+                url: "https://www.instagram.com/reel/DfUCOgfOJfK/",
+                reps: "4選（動画の指示に合わせて）"
+            },
+            {
+                id: "1211-3",
+                dateKey: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                name: "胸椎回旋エクササイズ2種",
+                account: "@kentatraining",
+                url: "https://www.instagram.com/reel/DgFVpaxqnqF/",
+                reps: "2種（動画の指示に合わせて）"
+            },
+            {
+                id: "1211-4",
+                dateKey: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                name: "スティックストレッチ",
+                account: "@moto.yakyu",
+                url: "https://www.instagram.com/reel/DewRx-AMvTT/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1211-5",
+                dateKey: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                name: "ストレッチポール3種",
+                account: "@sapporo_bhi",
+                url: "https://www.instagram.com/reel/DfWnZBvNr5g/",
+                reps: "3種（動画の指示に合わせて）"
+            },
+            {
+                id: "1211-6",
+                dateKey: "2026-12-11",
+                dateLabel: "12月11日（金）",
+                theme: "肩甲骨・胸椎モビリティ",
+                checkpoint: "胸郭が開く・閉じる両方向に動くか",
+                name: "肩のゼロポジション＋肘を絞る動き",
+                account: "@shinkajuku",
+                url: "https://www.instagram.com/reel/DfEZsxOi1ps/",
+                reps: "動画の指示に合わせて"
+            },
+
+            // 12月12日（土）ピッチング動作ドリル
+            {
+                id: "1212-1",
+                dateKey: "2026-12-12",
+                dateLabel: "12月12日（土）",
+                theme: "ピッチング動作ドリル",
+                checkpoint: "着地で受け止めて回転につなげる",
+                name: "スティックストレッチ",
+                account: "@moto.yakyu",
+                url: "https://www.instagram.com/reel/DewRx-AMvTT/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1212-2",
+                dateKey: "2026-12-12",
+                dateLabel: "12月12日（土）",
+                theme: "ピッチング動作ドリル",
+                checkpoint: "着地で受け止めて回転につなげる",
+                name: "体幹と脚のドリル",
+                account: "@takeshitakegawa",
+                url: "https://www.instagram.com/reel/Df9anfyPvhP/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1212-3",
+                dateKey: "2026-12-12",
+                dateLabel: "12月12日（土）",
+                theme: "ピッチング動作ドリル",
+                checkpoint: "着地で受け止めて回転につなげる",
+                name: "軸足は「蹴る」のではなく「回す」ドリル",
+                account: "@ppa_kazu",
+                url: "https://www.instagram.com/reel/DfMoQDRBmJz/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1212-4",
+                dateKey: "2026-12-12",
+                dateLabel: "12月12日（土）",
+                theme: "ピッチング動作ドリル",
+                checkpoint: "着地で受け止めて回転につなげる",
+                name: "股関節のハマりと捻転差を作るメディシンボールドリル",
+                account: "@pitching_akira",
+                url: "https://www.instagram.com/reel/DeY1PJvzCQy/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1212-5",
+                dateKey: "2026-12-12",
+                dateLabel: "12月12日（土）",
+                theme: "ピッチング動作ドリル",
+                checkpoint: "着地で受け止めて回転につなげる",
+                name: "ブロッキングドリル4選",
+                account: "@a.k.a_gami__",
+                url: "https://www.instagram.com/reel/DewWms8TdXJ/",
+                reps: "4選（動画の指示に合わせて）"
+            },
+
+            // 12月13日（日）体幹・回旋
+            {
+                id: "1213-1",
+                dateKey: "2026-12-13",
+                dateLabel: "12月13日（日）",
+                theme: "体幹・回旋",
+                checkpoint: "骨盤を固定して上半身を回す",
+                name: "四つ這いモビリティ",
+                account: "@sakurai_base99",
+                url: "https://www.instagram.com/reel/De2_V2Qh6bw/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1213-2",
+                dateKey: "2026-12-13",
+                dateLabel: "12月13日（日）",
+                theme: "体幹・回旋",
+                checkpoint: "骨盤を固定して上半身を回す",
+                name: "体幹トレーニング5種目",
+                account: "@takeshitakegawa",
+                url: "https://www.instagram.com/reel/DfMgLUePkxk/",
+                reps: "5種目（動画の指示に合わせて）"
+            },
+            {
+                id: "1213-3",
+                dateKey: "2026-12-13",
+                dateLabel: "12月13日（日）",
+                theme: "体幹・回旋",
+                checkpoint: "骨盤を固定して上半身を回す",
+                name: "ハーフニーリング回旋",
+                account: "@coriri_base",
+                url: "https://www.instagram.com/reel/DfZhIsBslbI/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1213-4",
+                dateKey: "2026-12-13",
+                dateLabel: "12月13日（日）",
+                theme: "体幹・回旋",
+                checkpoint: "骨盤を固定して上半身を回す",
+                name: "メディシンボール回旋エクササイズ",
+                account: "@kaneto_norihito",
+                url: "https://www.instagram.com/reel/DfSA13zS8k8/",
+                reps: "動画の指示に合わせて"
+            },
+            {
+                id: "1213-5",
+                dateKey: "2026-12-13",
+                dateLabel: "12月13日（日）",
+                theme: "体幹・回旋",
+                checkpoint: "骨盤を固定して上半身を回す",
+                name: "呼吸と肋骨・背骨の連動",
+                account: "@tomoyo_sennin",
+                url: "https://www.instagram.com/reel/DfHbXlGBJf7/",
+                reps: "動画の指示に合わせて"
+            }
+        ];
+
+        /* =========================================================
+           2. 状態管理変数
+        ========================================================= */
+        let selectedDateObj = new Date(2026, 11, 10);
+        let activeDayTab = "all";
+        let searchKeyword = "";
+
+        /* =========================================================
+           3. ユーティリティ関数
+        ========================================================= */
+        function parseLocalDate(ymd) {
+            const [y, m, d] = ymd.split("-").map(Number);
+            return new Date(y, m - 1, d, 0, 0, 0, 0);
+        }
+
+        function formatYMD(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, "0");
+            const d = String(date.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatJPDate(date) {
+            const dowNames = ["日", "月", "火", "水", "木", "金", "土"];
+            return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日（${dowNames[date.getDay()]}）`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function buildProfileUrl(account) {
+            const clean = account.replace(/^@/, "").trim();
+            return `https://www.instagram.com/${encodeURIComponent(clean)}/`;
+        }
+
+        /* =========================================================
+           4. ドリルカード生成
+        ========================================================= */
+        function renderDrillCardHTML(drill) {
+            const profileUrl = buildProfileUrl(drill.account);
+            return `
+                <article class="drill-card">
+                    <div>
+                        <div class="drill-meta-top">
+                            <span class="badge-day">${escapeHtml(drill.dateLabel)}</span>
+                            <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="creator-link" title="${escapeHtml(drill.account)}のプロフィールを開く">
+                                <span>${escapeHtml(drill.account)}</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                        <h4 class="drill-title">${escapeHtml(drill.name)}</h4>
+                        <div class="drill-checkpoint-box">
+                            <strong>確認ポイント：</strong>${escapeHtml(drill.checkpoint)}
+                        </div>
+                        <div class="drill-reps">
+                            <span>回数・目安：</span>
+                            <span>${escapeHtml(drill.reps)}</span>
+                        </div>
+                    </div>
+                    <div class="drill-actions">
+                        <a href="${escapeHtml(drill.url)}" target="_blank" rel="noopener noreferrer" class="btn-ig">
+                            <span>Instagramで開く</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                        <button type="button" class="btn-copy" data-copy-url="${escapeHtml(drill.url)}">
+                            リンクをコピー
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderGroupedDrillsHTML(drillsList) {
+            if (!drillsList.length) {
+                return `<div class="empty-msg">該当するドリルが見つかりませんでした。検索条件を変更してください。</div>`;
+            }
+
+            const groups = [];
+            const map = new Map();
+
+            drillsList.forEach(d => {
+                if (!map.has(d.dateKey)) {
+                    const g = {
+                        dateKey: d.dateKey,
+                        dateLabel: d.dateLabel,
+                        theme: d.theme,
+                        checkpoint: d.checkpoint,
+                        items: []
+                    };
+                    map.set(d.dateKey, g);
+                    groups.push(g);
+                }
+                map.get(d.dateKey).items.push(d);
+            });
+
+            return groups.map(g => `
+                <div class="drill-group">
+                    <div class="group-heading">
+                        <span>${escapeHtml(g.dateLabel)} ／ ${escapeHtml(g.theme)}</span>
+                        <span style="font-size:12px; color:var(--text-sub);">${g.items.length}種目</span>
+                    </div>
+                    <div class="group-checkpoint">
+                        今日の確認ポイント：${escapeHtml(g.checkpoint)}
+                    </div>
+                    <div class="drill-grid">
+                        ${g.items.map(renderDrillCardHTML).join("")}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        /* =========================================================
+           5. 「今日のメニュー」描画
+        ========================================================= */
+        function renderTodaySection() {
+            const dateLabelEl = document.getElementById("today-date-label");
+            const statusContainer = document.getElementById("today-status-container");
+            const drillsContainer = document.getElementById("today-drills-container");
+
+            const ymd = formatYMD(selectedDateObj);
+            const dow = selectedDateObj.getDay();
+            dateLabelEl.textContent = `表示基準日：${formatJPDate(selectedDateObj)}`;
+
+            if (dow === 2) {
+                statusContainer.innerHTML = `
+                    <div class="today-status-box status-rest">
+                        <div class="week-pill-row">
+                            <span class="pill pill-green">火曜日：OFF（休み）</span>
+                        </div>
+                        <h3 class="today-day-heading">本日はOFF（休み）です</h3>
+                        <p style="font-size:13.5px; color:#065f46; font-weight:700;">
+                            週6日スケジュールのため、火曜日は休養日です。しっかり体を休めて次の練習に備えましょう。
+                        </p>
+                    </div>
+                `;
+                drillsContainer.innerHTML = "";
+                return;
+            }
+
+            if (SCHEDULE_DAYS[ymd] && !SCHEDULE_DAYS[ymd].isOff) {
+                const dayInfo = SCHEDULE_DAYS[ymd];
+                const dayDrills = DRILLS.filter(d => d.dateKey === ymd);
+                statusContainer.innerHTML = `
+                    <div class="today-status-box status-active">
+                        <div class="week-pill-row">
+                            <span class="pill pill-blue">慣らし週（12月10日〜13日）</span>
+                            <span class="pill pill-orange">通常の6〜7割・形を優先</span>
+                        </div>
+                        <h3 class="today-day-heading">${escapeHtml(dayInfo.dateLabel)}：${escapeHtml(dayInfo.theme)}</h3>
+                        <div class="focus-item">
+                            <div class="focus-label">今日の確認ポイント</div>
+                            <div class="focus-body">${escapeHtml(dayInfo.checkpoint)}</div>
+                        </div>
+                    </div>
+                `;
+                drillsContainer.innerHTML = renderGroupedDrillsHTML(dayDrills);
+                return;
+            }
+
+            const isAfterDec13 = selectedDateObj > parseLocalDate("2026-12-13") && selectedDateObj <= parseLocalDate("2027-02-11");
+            if (isAfterDec13) {
+                const isSun = dow === 0;
+                const isSat = dow === 6;
+                let weekendHint = "";
+                if (isSat || isSun) {
+                    weekendHint = "（※土日は通常量で、奇数週は土＝ピッチング動作／日＝体幹・回旋＋連動、偶数週はその逆になります）";
+                }
+                statusContainer.innerHTML = `
+                    <div class="today-status-box status-pre-post">
+                        <div class="week-pill-row">
+                            <span class="pill pill-indigo">第1週以降（毎週日曜更新）</span>
+                        </div>
+                        <h3 class="today-day-heading">${formatJPDate(selectedDateObj)} のメニュー</h3>
+                        <p style="font-size:13.5px; color:var(--text-main);">
+                            第1週（12月14日〜20日）以降の具体的なドリルの組み合わせは、毎週日曜日に更新されます。${weekendHint}
+                        </p>
+                    </div>
+                `;
+                drillsContainer.innerHTML = "";
+                return;
+            }
+
+            const d10 = SCHEDULE_DAYS["2026-12-10"];
+            const d10Drills = DRILLS.filter(d => d.dateKey === "2026-12-10");
+            statusContainer.innerHTML = `
+                <div class="today-status-box status-pre-post">
+                    <div class="week-pill-row">
+                        <span class="pill pill-orange">期間：2026年12月10日（木）〜 2027年2月11日（木）</span>
+                    </div>
+                    <h3 class="today-day-heading">初日（12月10日・木）メニュープレビュー：${escapeHtml(d10.theme)}</h3>
+                    <div class="focus-item">
+                        <div class="focus-label">初日の確認ポイント</div>
+                        <div class="focus-body">${escapeHtml(d10.checkpoint)}</div>
+                    </div>
+                </div>
+            `;
+            drillsContainer.innerHTML = renderGroupedDrillsHTML(d10Drills);
+        }
+
+        /* =========================================================
+           6. 慣らし週メニュー一覧・検索描画
+        ========================================================= */
+        function renderDayTabs() {
+            const container = document.getElementById("day-tabs-container");
+            const tabs = [
+                { key: "all", dow: "慣らし週", name: "すべて(21)", rest: false },
+                { key: "2026-12-10", dow: "木曜", name: "12/10", rest: false },
+                { key: "2026-12-11", dow: "金曜", name: "12/11", rest: false },
+                { key: "2026-12-12", dow: "土曜", name: "12/12", rest: false },
+                { key: "2026-12-13", dow: "日曜", name: "12/13", rest: false },
+                { key: "tuesday-off", dow: "火曜", name: "OFF(休み)", rest: true }
+            ];
+
+            container.innerHTML = tabs.map(t => {
+                const isActive = activeDayTab === t.key;
+                const cls = [
+                    "day-tab-btn",
+                    t.rest ? "tab-rest" : "",
+                    isActive ? "active" : ""
+                ].filter(Boolean).join(" ");
+                return `
+                    <button type="button" class="${cls}" data-day-tab="${t.key}" role="tab" aria-selected="${isActive}">
+                        <span class="tab-dow">${t.dow}</span>
+                        <span class="tab-name">${t.name}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderExplorerDrills() {
+            const container = document.getElementById("explorer-drills-container");
+            const statusText = document.getElementById("filter-status-text");
+
+            if (activeDayTab === "tuesday-off" && !searchKeyword.trim()) {
+                statusText.textContent = "火曜日：OFF（休み）";
+                container.innerHTML = `
+                    <div class="today-status-box status-rest" style="margin-bottom:0;">
+                        <h4 style="font-size:16px; font-weight:800; color:#065f46; margin-bottom:4px;">火曜日はOFF（休み）です</h4>
+                        <p style="font-size:13.5px; color:#047857;">週6日スケジュールのため、火曜日は休養日として設定されています。</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const kw = searchKeyword.trim().toLowerCase();
+            const filtered = DRILLS.filter(d => {
+                const matchDay = activeDayTab === "all" || activeDayTab === "tuesday-off" || d.dateKey === activeDayTab;
+                const matchKw = !kw ||
+                    d.name.toLowerCase().includes(kw) ||
+                    d.account.toLowerCase().includes(kw) ||
+                    d.theme.toLowerCase().includes(kw) ||
+                    d.checkpoint.toLowerCase().includes(kw) ||
+                    d.dateLabel.toLowerCase().includes(kw);
+                return matchDay && matchKw;
+            });
+
+            const tabLabel = activeDayTab === "all" ? "慣らし週すべて" : (SCHEDULE_DAYS[activeDayTab]?.dateLabel || "");
+            statusText.textContent = `${tabLabel} ／ 表示中：${filtered.length}件`;
+            container.innerHTML = renderGroupedDrillsHTML(filtered);
+        }
+
+        /* =========================================================
+           7. トースト＆クリップボードコピー
+        ========================================================= */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2400);
+        }
+
+        function copyTextFallback(text, onSuccess) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+                    execCommandCopy(text, onSuccess);
+                });
+            } else {
+                execCommandCopy(text, onSuccess);
+            }
+        }
+
+        function execCommandCopy(text, onSuccess) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                onSuccess();
+            } catch (e) {
+                showToast("コピーに失敗しました。手動でコピーしてください");
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* =========================================================
+           8. 初期化・イベント設定
+        ========================================================= */
+        function syncDateUI() {
+            const simInput = document.getElementById("sim-date-input");
+            simInput.value = formatYMD(selectedDateObj);
+            renderTodaySection();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const now = new Date();
+            const nowYMD = formatYMD(now);
+            selectedDateObj = SCHEDULE_DAYS[nowYMD] ? now : new Date(2026, 11, 10);
+
+            syncDateUI();
+            renderDayTabs();
+            renderExplorerDrills();
+
+            // 日付シミュレーター変更
+            document.getElementById("sim-date-input").addEventListener("change", (e) => {
+                if (!e.target.value) return;
+                selectedDateObj = parseLocalDate(e.target.value);
+                syncDateUI();
+            });
+
+            document.getElementById("reset-today-btn").addEventListener("click", () => {
+                const today = new Date();
+                const ymd = formatYMD(today);
+                selectedDateObj = SCHEDULE_DAYS[ymd] ? today : new Date(2026, 11, 10);
+                syncDateUI();
+                showToast("基準日をリセットしました");
+            });
+
+            // 曜日タブ切替
+            document.getElementById("day-tabs-container").addEventListener("click", (e) => {
+                const btn = e.target.closest("[data-day-tab]");
+                if (!btn) return;
+                activeDayTab = btn.getAttribute("data-day-tab");
+                renderDayTabs();
+                renderExplorerDrills();
+            });
+
+            // キーワード検索
+            const kwInput = document.getElementById("keyword-input");
+            const clearBtn = document.getElementById("clear-keyword-btn");
+
+            kwInput.addEventListener("input", (e) => {
+                searchKeyword = e.target.value;
+                clearBtn.style.display = searchKeyword ? "flex" : "none";
+                if (searchKeyword && activeDayTab === "tuesday-off") {
+                    activeDayTab = "all";
+                    renderDayTabs();
+                }
+                renderExplorerDrills();
+            });
+
+            clearBtn.addEventListener("click", () => {
+                searchKeyword = "";
+                kwInput.value = "";
+                clearBtn.style.display = "none";
+                renderExplorerDrills();
+            });
+
+            document.getElementById("reset-filter-btn").addEventListener("click", () => {
+                activeDayTab = "all";
+                searchKeyword = "";
+                kwInput.value = "";
+                clearBtn.style.display = "none";
+                renderDayTabs();
+                renderExplorerDrills();
+            });
+
+            // リンクコピーボタン
+            document.body.addEventListener("click", (e) => {
+                const copyBtn = e.target.closest("[data-copy-url]");
+                if (!copyBtn) return;
+                const url = copyBtn.getAttribute("data-copy-url");
+                copyTextFallback(url, () => {
+                    const orig = copyBtn.textContent;
+                    copyBtn.textContent = "コピーしました！";
+                    copyBtn.classList.add("copied");
+                    showToast("リンクをコピーしました");
+                    setTimeout(() => {
+                        copyBtn.textContent = orig;
+                        copyBtn.classList.remove("copied");
+                    }, 1800);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
