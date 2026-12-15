@@ -439,6 +439,48 @@
             line-height: 1.75;
         }
 
+        .news-group {
+            border: 1px solid var(--news-purple-border);
+            border-radius: var(--radius-md);
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .news-group > summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 12px 16px;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--news-purple);
+            background: var(--news-purple-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .news-group > summary::-webkit-details-marker { display: none; }
+        .news-group > summary::after { content: "▾"; font-size: 13px; }
+        .news-group[open] > summary::after { content: "▴"; }
+
+        .news-group-count {
+            font-size: 11px;
+            font-weight: 800;
+            background: var(--news-purple);
+            color: #ffffff;
+            border-radius: 999px;
+            padding: 2px 9px;
+            margin-left: auto;
+        }
+
+        .news-group-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px;
+        }
+
         /* =========================================================
            3. 共通ルール＆痛み注意ボックス
         ========================================================= */
@@ -2462,15 +2504,28 @@
                 return;
             }
 
-            container.innerHTML = NEWS_ARTICLES.map(item => `
-                <article class="news-item">
-                    <div class="news-item-meta">
-                        <span class="news-date-pill">${escapeHtml(item.date)}</span>
-                        <span class="news-theme-pill">${escapeHtml(item.theme)}</span>
+            const groups = new Map();
+            NEWS_ARTICLES.forEach(item => {
+                const key = String(item.theme || "その他").split("／")[0].trim();
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(item);
+            });
+            container.innerHTML = Array.from(groups.entries()).map(([theme, items], idx) => `
+                <details class="news-group" ${idx === 0 ? "open" : ""}>
+                    <summary>${escapeHtml(theme)}<span class="news-group-count">${items.length}件</span></summary>
+                    <div class="news-group-items">
+                    ${items.map(item => `
+                        <article class="news-item">
+                            <div class="news-item-meta">
+                                <span class="news-date-pill">${escapeHtml(item.date)}</span>
+                                <span class="news-theme-pill">${escapeHtml(item.theme)}</span>
+                            </div>
+                            <h3 class="news-item-title">「${escapeHtml(item.title)}」</h3>
+                            <p class="news-item-body">${escapeHtml(item.summary)}</p>
+                        </article>
+                    `).join("")}
                     </div>
-                    <h3 class="news-item-title">「${escapeHtml(item.title)}」</h3>
-                    <p class="news-item-body">${escapeHtml(item.summary)}</p>
-                </article>
+                </details>
             `).join("");
         }
 
